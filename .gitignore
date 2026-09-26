@@ -116,5 +116,8 @@ _emscripten_sdk/
 # virtual Python environment
 .venv
 
+# macOS Gazebo environment (Tools/setup/macos/pixi.toml)
+.pixi
+
 # Claude Code local settings
 .claude/settings.local.json
