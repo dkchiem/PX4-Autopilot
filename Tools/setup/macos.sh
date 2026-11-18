@@ -99,7 +99,6 @@ brew_tap PX4/px4
 # as a deprecated no-op upstream. See PX4/homebrew-px4 for history.
 PX4_BREW_PACKAGES=(
 	ant
-	astyle
 	bash-completion
 	ccache
 	cmake
