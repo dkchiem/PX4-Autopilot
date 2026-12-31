@@ -224,6 +224,7 @@ Files in other formats, with other sample types or without an EPSG code can be c
 
 ::: info
 Terrain support is optional and only available in SITL, not when [running SIH on flight controller hardware](#sih-on-flight-controller-hardware).
+It is not included in the [Windows Native Development Environment](../dev_setup/dev_env_windows_native.md).
 The [prebuilt](../simulation/px4_sitl_prebuilt_packages.md) `px4` package and `px4io/px4-sitl` container are built without it, and SIH reports an error and does not start if `PX4_SIH_TERRAIN` is set.
 When building from source, the [setup scripts](../dev_setup/dev_env.md) install the required libraries with the simulation tools.
 The CMake output shows `SIH terrain (DEM) support enabled` when it is available.
@@ -271,6 +272,10 @@ QGC auto-connects on port **14550** by default. MAVSDK connects on **14540**. No
 SIH supports multi-vehicle simulation using PX4's instance system.
 Each instance gets unique MAVLink ports, a unique system ID, and a separate DDS namespace.
 
+::: info
+When using the [Windows Native Development Environment](../dev_setup/dev_env_windows_native.md), see [Multiple Instances](../dev_setup/dev_env_windows_native.md#multiple-instances) instead.
+:::
+
 To launch multiple SIH vehicles, first build:
 
 ```sh
@@ -282,8 +287,6 @@ Then use the multi-instance launch script:
 ```sh
 ./Tools/simulation/sitl_multiple_run.sh 3 sihsim_quadx px4_sitl_sih
 ```
-
-When using the [Windows Native Development Environment](../dev_setup/dev_env_windows_native.md), see [Multiple Instances](../dev_setup/dev_env_windows_native.md#multiple-instances) instead.
 
 Or launch instances manually:
 

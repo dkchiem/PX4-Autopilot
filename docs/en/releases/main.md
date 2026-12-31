@@ -153,6 +153,9 @@ Please continue reading for [upgrade instructions](#upgrade-guide).
   `OPTICAL_FLOW_RAD` samples are now stamped with the sensor's `time_usec` instead of their arrival time if the sensor answers `TIMESYNC`.
   If you tuned [SENS_FLOW0_DELAY](../advanced_config/parameter_reference.md#SENS_FLOW0_DELAY) (previously `EKF2_OF_DELAY`) for such a sensor, subtract the transport latency.
   See [Optical Flow > Measurement Delay](../sensor/optical_flow.md#measurement-delay). ([PX4-Autopilot#30060](https://github.com/PX4/PX4-Autopilot/pull/30060))
+- **Replace `#if` inside `DEFINE_PARAMETERS()` with `PARAMS_IF()`.**
+  Clang builds now reject `#if` there.
+  See [Parameters & Configurations > C++ API](../advanced/parameters_and_configurations.md#c-api). ([PX4-Autopilot#27297](https://github.com/PX4/PX4-Autopilot/pull/27297))
 
 ## Other changes
 
@@ -253,7 +256,7 @@ Please continue reading for [upgrade instructions](#upgrade-guide).
 - jMAVSim has been removed in favour of [SIH](../sim_sih/index.md) with the [Hawkeye](../sim_hawkeye/index.md) visualizer. See the [Upgrade Guide](#upgrade-guide).
 - SIH can simulate up to three IMUs, each with its own noise, to test IMU redundancy and failover: set [SIH_IMU_COUNT](../advanced_config/parameter_reference.md#SIH_IMU_COUNT) (default `1`). See [SIH > Multiple IMUs](../sim_sih/index.md#multiple-imus). ([PX4-Autopilot#30086](https://github.com/PX4/PX4-Autopilot/pull/30086))
 - Gazebo: the GNSS failure injection commands (`failure gps off`, `stuck` and `wrong`) now apply to the NavSat data published by the gz bridge, consistent with the other simulator paths. ([PX4-Autopilot#28398](https://github.com/PX4/PX4-Autopilot/pull/28398))
-- <Badge type="warning" text="Experimental" /> SITL: [Windows Native Development Environment (CMD/PowerShell)](../dev_setup/dev_env_windows_native.md) for building and running PX4 on Windows without WSL2, with [SIH](../sim_sih/index.md) or [your own simulator](../simulation/index.md#custom_simulator). It is community supported, and does not support Gazebo. ([PX4-Autopilot#27297](https://github.com/PX4/PX4-Autopilot/pull/27297))
+- <Badge type="warning" text="Experimental" /> SITL: [Windows Native Development Environment (CMD/PowerShell)](../dev_setup/dev_env_windows_native.md) for building and running PX4 on Windows without WSL2, with [SIH](../sim_sih/index.md) or [your own simulator](../simulation/index.md#custom_simulator). It is community supported, and does not support Gazebo or building firmware for flight controllers. ([PX4-Autopilot#27297](https://github.com/PX4/PX4-Autopilot/pull/27297))
 
 ### Debug & Logging
 
