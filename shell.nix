@@ -19,18 +19,15 @@ pkgs.mkShellNoCC {
     python3Packages.tkinter
     python3Packages.venvShellHook
 
-    # Simulators
     pixi # Gazebo
-    xquartz # Gazebo display, start with `startx &`
   ];
 
   CC = "/usr/bin/clang";
   CXX = "/usr/bin/clang++";
 
   venvDir = ".venv";
+  _OLD_VIRTUAL_PATH = ""; # keep Nix tools on PATH
   postVenvCreation = "pip install -r Tools/setup/requirements.txt";
-
-  DISPLAY = ":0";
 
   # Raise the open file limit, then load Gazebo
   preShellHook = ''
