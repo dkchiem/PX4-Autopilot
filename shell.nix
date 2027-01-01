@@ -7,6 +7,7 @@ pkgs.mkShellNoCC {
   packages = with pkgs; [
     (ccache.overrideAttrs { doCheck = false; }) # its tests fail with newer clang
     cmake
+    dfu-util # bootloader flashing
     flock
     gcc-arm-embedded-13
     genromfs
