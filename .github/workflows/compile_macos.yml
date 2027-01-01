@@ -58,7 +58,9 @@ jobs:
         max-size: 200M
 
     - name: Build px4_sitl
-      run: make px4_sitl
+      run: |
+        source .venv/bin/activate
+        make px4_sitl
 
     - name: Cache - Stats after px4_sitl
       run: ccache -s
